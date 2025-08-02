@@ -1,0 +1,46 @@
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String      @id @default(uuid())
+  firstname  String      @db.VarChar(255)
+  lastname   String      @db.VarChar(255)
+  username   String      @db.VarChar(255)
+  password   String      @db.VarChar(255)
+  membership Membership  @default(STANDARD)
+  messages   Message[]
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  title     String   @db.VarChar(255)
+  timestamp DateTime @default(now())
+  text      String
+  userId    String   
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+
+}
+
+model SecretKey {
+  id String  @id @default("John Doe")
+}
+
+enum Membership {
+  STANDARD
+  PRO
+}

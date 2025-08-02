@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=
+    , initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<% if (user) { %>
+  <p class="welcome">
+    Welcome <%= user.username %>
+    <% if (user.membership === "PRO") { %>
+      (PRO MEMBER)
+    <% } %>
+  </p>
+<% } %>
+<div class="homeContainer">
+    <div>
+        <h1>Home</h1>
+        <h2>Messages:</h2>
+<% messages.forEach(message => { %>
+  <div class="messageContainer">
+    <p><strong>User:<%= message.user.username %></strong></p>
+    <h3>Title:<%= message.title %></h3>
+    <p>Text:<%= message.text %></p>
+    <small>Created At:<%= message.timestamp.toLocaleString() %></small>
+  </div>
+<% }) %>
+    </div>
+    <% if (user) { %>
+    <div class="homeLinks">
+        <a href="/message">Create Message</a>
+<% if (user.membership !== "PRO") { %>
+  <a href="/membership">Join the Club</a>
+<% } %>        <a href="/logout">Logout</a>
+    </div>
+<% } %>
+    <% if (!user) { %>
+    <div class="homeLinks">
+        <a href="/login">Login</a>
+        <a href="/signup">Signup</a>
+    </div>
+<% } %>
+</div>
+
+</body>
+</html>

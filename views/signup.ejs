@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Sign-up</title>
+        <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<% if (errors && errors.length > 0) { %>
+  <ul class="error-list">
+    <% errors.forEach(error => { %>
+      <li><%= error %></li>
+    <% }) %>
+  </ul>
+<% } %>
+    <h1>Sign-up:</h1>
+        <a href="/">Home</a>
+
+    <form action="/signup" method="POST">
+        <label for="firstname">Firstname:</label>
+        <input name="firstname" id="firstname" type="text" required>
+        <label for="lastname">Lastname:</label>
+        <input name="lastname" id="lastname" type="text" required>
+        <label for="username">Username:</label>
+        <input name="username" id="username" type="text" required>
+        <label for="password">Password:</label>
+        <input name="password" id="password" type="text" required>
+        <label for="confirmPassword">Confirm Password:</label>
+        <input name="confirmPassword" id="confirmPassword" type="text" required>
+        <button class="signupBtn" type="submit">Submit</button>
+    </form>
+</body>
+</html>
